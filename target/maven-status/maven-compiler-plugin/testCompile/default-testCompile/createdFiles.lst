@@ -1,0 +1,4 @@
+com\example\demo\model\PersonEntityTest.class
+com\example\demo\repository\PersonRepositoryTest.class
+com\example\demo\service\impl\PersonServiceImplTest.class
+com\example\demo\controller\HelloControllerTest.class

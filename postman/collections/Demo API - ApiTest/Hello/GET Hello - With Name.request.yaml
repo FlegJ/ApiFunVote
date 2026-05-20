@@ -1,0 +1,22 @@
+$kind: http-request
+name: GET Hello - With Name
+method: GET
+url: '{{baseURL}}/api/hello'
+order: 2000
+queryParams:
+  - key: name
+    value: Jules
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Response contains custom name", function () {
+          pm.expect(pm.response.text()).to.include("Bonjour");
+          pm.expect(pm.response.text()).to.include("Jules");
+      });
+      pm.test("Response time is acceptable", function () {
+          pm.expect(pm.response.responseTime).to.be.below(2000);
+      });

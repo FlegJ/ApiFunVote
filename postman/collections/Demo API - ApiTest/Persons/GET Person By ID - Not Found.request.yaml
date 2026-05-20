@@ -1,0 +1,12 @@
+$kind: http-request
+name: GET Person By ID - Not Found
+method: GET
+url: '{{baseURL}}/api/persons/999999'
+order: 6000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code is 404 for unknown id", function () {
+          pm.response.to.have.status(404);
+      });

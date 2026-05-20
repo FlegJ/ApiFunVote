@@ -1,0 +1,23 @@
+$kind: http-request
+name: POST Create Person - Missing Fields
+method: POST
+url: '{{baseURL}}/api/person'
+order: 3000
+body:
+  type: json
+  content: |-
+    {}
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code is 206 Partial Content", function () {
+          pm.response.to.have.status(206);
+      });
+      pm.test("Response is JSON", function () {
+          pm.response.to.be.json;
+      });
+      pm.test("Response message indicates missing fields", function () {
+          var json = pm.response.json();
+          pm.expect(json.message).to.include("Aucun champ");
+      });

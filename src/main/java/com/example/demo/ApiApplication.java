@@ -11,4 +11,7 @@ public class ApiApplication {
     public static void main(String[] args) {
         SpringApplication.run(ApiApplication.class, args);
     }
+
+
+    // Remarque : si tu veux une base persistant sur disque change l'URL : jdbc:h2:file:./data/apifundb;AUTO_SERVER=TRUE
 }

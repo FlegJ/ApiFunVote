@@ -1,0 +1,36 @@
+$kind: http-request
+name: POST Create Person - Valid Body
+method: POST
+url: '{{baseURL}}/api/person'
+order: 1000
+body:
+  type: json
+  content: |-
+    {"firstName": "Jules", "lastName": "Coulon"}
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Response is JSON", function () {
+          pm.response.to.be.json;
+      });
+      pm.test("Response has message field", function () {
+          var json = pm.response.json();
+          pm.expect(json).to.have.property("message");
+          pm.expect(json.message).to.include("Jules");
+          pm.expect(json.message).to.include("Coulon");
+      });
+      pm.test("Response message contains an id", function () {
+          var json = pm.response.json();
+          pm.expect(json.message).to.match(/id=\d+/);
+      });
+      pm.test("Response time is acceptable", function () {
+          pm.expect(pm.response.responseTime).to.be.below(2000);
+      });
+      // Save the created person id for use in later requests
+      var json = pm.response.json();
+      var match = json.message.match(/id=(\d+)/);
+      if (match) { pm.collectionVariables.set("createdPersonId", match[1]); }

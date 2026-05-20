@@ -1,0 +1,24 @@
+$kind: http-request
+name: GET Person By ID - Found
+method: GET
+url: '{{baseURL}}/api/persons/{{createdPersonId}}'
+order: 5000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Response is JSON with correct fields", function () {
+          pm.response.to.be.json;
+          var p = pm.response.json();
+          pm.expect(p).to.have.property("id");
+          pm.expect(p).to.have.property("firstName");
+          pm.expect(p).to.have.property("lastName");
+          pm.expect(p).to.have.property("createdAt");
+      });
+      pm.test("Returned id matches requested id", function () {
+          var p = pm.response.json();
+          pm.expect(String(p.id)).to.eql(pm.collectionVariables.get("createdPersonId"));
+      });

@@ -1,0 +1,24 @@
+$kind: http-request
+name: POST Create Person - Only First Name
+method: POST
+url: '{{baseURL}}/api/person'
+order: 2000
+body:
+  type: json
+  content: |-
+    {"firstName": "Jules"}
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Response includes first name", function () {
+          var json = pm.response.json();
+          pm.expect(json.message).to.include("Jules");
+      });
+      pm.test("Response message contains an id", function () {
+          var json = pm.response.json();
+          pm.expect(json.message).to.match(/id=\d+/);
+      });

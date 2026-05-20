@@ -1,0 +1,5 @@
+$kind: collection
+name: Demo API - ApiTest
+variables:
+  baseURL: http://localhost:8080
+  createdPersonId: ""
