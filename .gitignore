@@ -27,4 +27,22 @@ bin/
 .vscode/
 
 ### Mac OS ###
+.DS_Store# Maven
+/target/
+!.mvn/wrapper/maven-wrapper.jar
+*.jar
+*.war
+
+# IDE
+/.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# OS
 .DS_Store
+Thumbs.db
+
+# Logs
+*.log
